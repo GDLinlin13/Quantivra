@@ -45,15 +45,7 @@
   "caps": [],
   "salaryComponents": [
     { "componentCode": "BASIC", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_TRANSPORT", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_HOUSING", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_MEAL", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_SHIFT", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_NIGHT", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "ALLOWANCE_ATTENDANCE", "classification": "ordinary_wage", "included": true },
     { "componentCode": "OVERTIME", "classification": "ordinary_wage", "included": true },
-    { "componentCode": "BACKPAY", "classification": "additional_wage", "included": true },
-    { "componentCode": "LEAVE_ENCASHMENT", "classification": "additional_wage", "included": true },
     { "componentCode": "BONUS", "classification": "additional_wage", "included": true },
     { "componentCode": "COMMISSION", "classification": "additional_wage", "included": true },
     { "componentCode": "AWS", "classification": "additional_wage", "included": true }

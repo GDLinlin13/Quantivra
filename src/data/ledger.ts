@@ -64,6 +64,8 @@ export function payrollLines(r: LedgerInput['payroll'][number], accounts: Accoun
   const sp = r.split;
   const dirGross = r2(Math.min(gross, sp?.directorGross || 0));
   const eeCpf = sp ? r2(Math.min(ded, sp.eeCpf)) : ded, erCpf = sp ? r2(Math.min(employer, sp.erCpf)) : employer;
+  // CPF Board drops the cents from the month's total SDL (e.g. 53.75 → 53.00), so that's what is owed
+  const sdlCents = r2((sp?.sdl || 0) - Math.floor((sp?.sdl || 0) + 1e-9));
   const grat = r2(Math.min(Math.max(0, employer - erCpf), sp?.gratuity || 0));
   // staff claims paid back by this run go to the expense account of their category
   const reimbBy = new Map<string, { category: string; account: number; amount: number }>();
@@ -81,12 +83,12 @@ export function payrollLines(r: LedgerInput['payroll'][number], accounts: Accoun
     ...reimb.map(x => ({ account_id: x.account, debit: x.amount, credit: 0, description: `Staff claims – ${x.category}` })),
     { account_id: DIRECTOR, debit: dirGross, credit: 0, description: "Director's salary" },
     { account_id: ER_CPF, debit: erCpf, credit: 0, description: 'Employer contributions' },
-    { account_id: ER_OTHER, debit: r2(employer - erCpf - grat), credit: 0, description: 'Other employer contributions' },
+    { account_id: ER_OTHER, debit: r2(employer - erCpf - sdlCents - grat), credit: 0, description: 'Other employer contributions' },
     { account_id: GRAT_EXP, debit: grat, credit: 0, description: 'End-of-service gratuity' },
     { account_id: SALARIES, debit: 0, credit: net, description: 'Net salaries owed' },
     { account_id: EE_PAY, debit: 0, credit: eeCpf, description: 'Employee contributions owed' },
     { account_id: ER_PAY, debit: 0, credit: erCpf, description: 'Employer contributions owed' },
-    { account_id: OTHER_PAY, debit: 0, credit: r2(ded - eeCpf + employer - erCpf - grat), description: 'Other deductions owed' },
+    { account_id: OTHER_PAY, debit: 0, credit: r2(ded - eeCpf + employer - erCpf - sdlCents - grat), description: 'Other deductions owed' },
     { account_id: GRAT_PROV, debit: 0, credit: grat, description: 'End-of-service gratuity set aside' },
   ];
   // anything that doesn't add up stays with the other deductions

@@ -96,11 +96,11 @@ describe('ledger', () => {
     const run = { ...input.payroll[0], split };
     const lines = payrollLines(run as any, accounts);
     const on = (code: string) => lines.filter(l => l.account_id === id(code)).reduce((t, l) => t + l.debit - l.credit, 0);
-    expect([on('6000'), on('6005'), on('6010'), on('6015')]).toEqual([3000, 2000, 842.5, 7.5]); // SDL keeps its cents, as the CPF portal does
-    expect([on('2200'), on('2210'), on('2220'), on('2230')]).toEqual([-4000, -999, -842.5, -8.5]);
+    expect([on('6000'), on('6005'), on('6010'), on('6015')]).toEqual([3000, 2000, 842.5, 7]); // SDL 7.50 → 7 (cents dropped)
+    expect([on('2200'), on('2210'), on('2220'), on('2230')]).toEqual([-4000, -999, -842.5, -8]);
     const due = payrollDue({ accounts, payroll: [run] } as any, buildLedger({ ...input, payroll: [run] } as any));
-    expect(due[0].statDue).toBe(1850);
-    expect(splitByShare(1850, due[0].statParts).map(p => p.amount)).toEqual([998.73, 842.27, 8.5]);
+    expect(due[0].statDue).toBe(1849.5);
+    expect(splitByShare(1849.5, due[0].statParts).map(p => p.amount)).toEqual([999, 842.5, 8]);
   });
 
   it('staff claims paid in a payroll run are booked to their category, not to salaries', () => {
