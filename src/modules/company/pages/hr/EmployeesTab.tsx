@@ -26,6 +26,7 @@ export function EmployeesTab({ companyId }: { companyId: number }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Employee | null>(null);
   const [form] = Form.useForm();
+  const residencyValue = Form.useWatch('residency_status', form);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -170,7 +171,7 @@ export function EmployeesTab({ companyId }: { companyId: number }) {
             </Form.Item>
             {/* Singapore only: CPF rates for permanent residents depend on the PR year; self-help groups are Singapore funds */}
             {isSG && <Form.Item name="pr_stage" label="PR Stage" dependencies={['residency_status']}>
-              <Select allowClear disabled={form.getFieldValue('residency_status') !== 'PR'}
+              <Select allowClear disabled={residencyValue !== 'PR'}
                 options={[
                   { label: 'Year 1', value: 'year_1' },
                   { label: 'Year 2', value: 'year_2' },
