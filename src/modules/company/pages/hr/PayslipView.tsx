@@ -63,7 +63,7 @@ export function PayslipView({ slip, company, branding, period, employee, domId =
   }, [slip.run_id, slip.employee_id, refreshKey]);
   const sameAccount = !!emp?.bank_account && (!bankMasked || maskId(emp.bank_account) === bankMasked);
   const bankFull = paidTo?.bank_account || (sameAccount ? emp!.bank_account! : null);
-  const bankName: string | null = paidTo?.bank_name || savedBankName;
+  const bankName: string | null = paidTo?.bank_name || savedBankName || (sameAccount ? emp?.bank_name || null : null);
   const designation: string = res.designation ?? emp?.job_title ?? '';
   const department: string = res.department ?? emp?.department_name ?? '';
   const idMasked: string = res.idMasked ?? maskId(emp?.national_id) ?? '';
