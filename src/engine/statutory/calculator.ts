@@ -62,7 +62,10 @@ export function calculateStatutoryContribution(
   }
 
   // 3. Caps
-  const capResult = applyCaps(scheme, ordinaryWages, additionalWages, ytdValues);
+  // months paid this year: all 12, or from the joining month for someone who joined this year
+  const joined = employee.dateOfJoining ? dayjs(employee.dateOfJoining) : null;
+  const monthsInYear = joined && joined.year() === dayjs(period.startDate).year() ? 12 - joined.month() : 12;
+  const capResult = applyCaps(scheme, ordinaryWages, additionalWages, ytdValues, monthsInYear);
   allSteps.push(...capResult.steps);
 
   // 4. Determine rates (PR transition override)

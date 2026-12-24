@@ -13,6 +13,8 @@ export function applyCaps(
   ordinaryWages: number,
   additionalWages: number,
   ytdValues: Record<string, number>,
+  /** months of this year the person is paid (12 for a full year): used when the year's wages so far aren't known */
+  monthsInYear = 12,
 ): CapAppliedResult {
   const steps: CalculationStep[] = [];
   const stepId = scheme.general.code;
@@ -45,7 +47,9 @@ export function applyCaps(
 
   let awBase = additionalWages;
   if (annualCeiling?.value !== undefined) {
-    const ytdOw = ytdValues['OW_TOTAL'] ?? 0;
+    // the additional-wage ceiling is the annual ceiling less the whole year's ordinary wages (each month capped);
+    // without the year's figures, take this month's capped ordinary wages for every month paid in the year
+    const ytdOw = ytdValues['OW_TOTAL'] ?? owBase * monthsInYear;
     const ytdAw = ytdValues['AW_TOTAL'] ?? 0;
     const annualUsed = ytdOw + ytdAw;
     const awRemaining = Math.max(0, annualCeiling.value - annualUsed);
