@@ -55,7 +55,7 @@ export function CellValue({ text }: { text: string }) {
   if (i < 0) return <>{text}</>;
   return (
     <span style={{ display: 'flex', justifyContent: 'space-between', gap: 6, width: '100%' }}>
-      <span>{text.slice(0, i)}</span><span style={{ textAlign: 'right' }}>{text.slice(i + 1).replace(/\t/g, ' ')}</span>
+      <span style={{ whiteSpace: 'nowrap' }}>{text.slice(0, i)}</span><span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{text.slice(i + 1).replace(/\t/g, ' ')}</span>
     </span>
   );
 }
