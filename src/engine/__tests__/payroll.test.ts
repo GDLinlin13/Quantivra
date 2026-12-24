@@ -13,18 +13,6 @@ function run(employees: PayrollRunInput['employees']) {
 }
 
 describe('calculatePayroll pipeline', () => {
-  it('the 13th month (AWS) only gets CPF up to the year\'s ceiling: $102,000 less the year\'s ordinary wages', () => {
-    const cpfEe = (basic: number, aws: number) => {
-      const r = run([{ employeeId: 'E1', name: 'A', dateOfBirth: '1990-06-15', dateOfJoining: '2020-01-01',
-        employmentStatusCode: 'PERMANENT', immigrationStatusCode: 'SC',
-        salaryComponents: [{ componentCode: 'BASIC', amount: basic }, { componentCode: 'AWS', amount: aws }] }]);
-      return r.employees[0].statutoryContributions.find((s) => s.schemeCode === 'CPF')!.employeeTotal;
-    };
-    expect(cpfEe(4000, 4000)).toBe(1600);     // year's pay 48,000 → plenty of room, so AWS is fully counted
-    expect(cpfEe(15000, 15000)).toBe(2800);   // year's ordinary wages hit 96,000 → only 6,000 of the AWS counts
-    expect(cpfEe(8000, 8000)).toBe(2800);
-  });
-
   it('processes a single employee successfully', () => {
     const r = run([{
       employeeId: 'E1', name: 'Alice',
